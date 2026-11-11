@@ -40,6 +40,8 @@ for (i in 1:)
   zipcodes <- paste0(fives[i], "-", fours[i])
 }
 
+# no need to print every single value
+# let's just do `head(zipcodes)` when it's completed
 
 ```
 
@@ -58,7 +60,7 @@ The `bfi` dataset is part of the `psych` package. It shows 25 personality items 
 
 You need to create a composite variable for each of the 5 factors, *per individual*. 
 
-**Below is a skeleton of the code, but it doesn't quite work. Your job is to fix it!**
+**Below is a skeleton of the code, but it doesn't work. Your job is to fix it!**
 
 The only package you need is the `psych` package for accessing the dataset. The goal is to practice for loops. Not other functions. 
 

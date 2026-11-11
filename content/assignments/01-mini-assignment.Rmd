@@ -2,8 +2,8 @@
 title: "Peer Assignment 1"
 linktitle: "Peer #1"
 date: "6/16/2020"
-due_date: "2025-11-17"
-due_time: "8:30am"
+due_date: "2026-11-16"
+due_time: "11:30am"
 output:
   blogdown::html_page:
     css: "/slides/css/additionalCols.css"
