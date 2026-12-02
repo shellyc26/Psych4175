@@ -28,18 +28,25 @@ _**Note, there was no practice set for simulating data (sorry!), so this mini as
 ```{r, warning = FALSE, message = FALSE}
 # DO NOT EDIT THIS CODE
 # setting the seed for the whole document so we get the same answers. 
-set.seed(4175)
+set.seed(3175)
 
 library(ggplot2)
 ```
 
 ## Question 1 (1 point)
 
-You are the new Psych 300 Introduction to Statistics professor. You want to show your students that the normal distribution is actually a family of distributions. Even if they have the same mean and similar features (symmetric, unimodal etc.), they might look quite different. 
+You are the new Psych 3000 Introduction to Statistics professor. You want to show your students that the normal distribution is actually a family of distributions. Even if they have the same mean and similar features (symmetric, unimodal etc.), they might look quite different. 
 
 Your goal is to make a plot of overlapping density distributions, where 1 of the distributions has a lot of variability, 1 of the distributions is the standard normal, and the last distribution has very little variability. Make sure the density plots are filled by different colors. Note, this should be a single plot -- not 3 separate ones.
 
+Specifications:
+- Make the mean = 0 in all 3 distributions
+- Make the sample size 25 in all 3 distributions
+- Set alpha = .4 or something similar to make the overlapping clear in the figure
+- **Hint:** in order to make this figure, think about the format of your data (wide vs. long)
+
 ```{r}
+set.seed(3175)
 # simulate the dataset
 
 
@@ -51,11 +58,12 @@ Your goal is to make a plot of overlapping density distributions, where 1 of the
 
 You're still the professor of the stats class. Now, you want to show that if you are comparing 2 means via a $t$-test, the results of that test might differ based on how much variability there is in each group. 
 
-Make 2 datasets with 100 people in each. In both of your datasets, make the mean of group 1 to be 100 and the mean of group 2 to be 115. However, in dataset 1, make the variability of both groups to be large. In dataset 2, make the variability of both groups to be small. Be sure there is a difference of at least 5 (if not more) between the variabilities. 
+Make 2 datasets with 100 people in each group. In both of your datasets, make the mean of group 1 to be 100 and the mean of group 2 to be 115. However, in dataset 1, make the standard deviation of both groups to be large. In dataset 2, make the standard deviation of both groups to be small. Be sure there is a difference of at least 15 (if not more) between the standard deviations. 
 
 After simulating the data, then run the 2 $t$-tests and print out the results. 
 
 ```{r}
+set.seed(3175)
 # simulate the datasets
 
 
@@ -72,18 +80,19 @@ Still the stats professor. One of your students asks what happens to correlation
 
 - The means should be the same. Pick a number
 - Variances should be the same. Pick a number less than your mean. 
+- There will be 3 variables (`vars = 3`)
 - Make all 3 variables correlate at .5
 - Give them names
-- Set `empirical = TRUE` (this makes sure we get sample data and not population data)
+- Set `empirical = TRUE` (this makes your simulated data have exactly the mean, SD and correlations you asked for)
 
 Once you've done this, look at your dataset (no need to print it). Just get a sense of what's in it. After you do this, then complete the following steps:
 
 - Get the correlation of your data.frame. Print this out. It should match what you specified. If it doesn't, your code is wrong. 
 - Duplicate your dataset (aka just assign it to a new object with a new name).
-- Add random noise to every value in the last variable in your duplicated dataset.
+- Add random noise to every value in the last variable in your duplicated dataset. Choose random numbers to add to your variable. These random numbers should have the same SD as what you used for making the variable.
 - Now get the correlation of this duplicated dataset. Print this out. 
 
-You should be able to show your students that if you add in random noise (which is the same as adding in measurement error), the correlation changes substantially. Thus, it's important to measure your variables as best as possible.
+You should be able to show your students that if you add in random noise (which is the same as adding in measurement error), the correlation changes. Thus, it's important to measure your variables as best as possible.
 
 
 ```{r}
@@ -98,13 +107,13 @@ You should be able to show your students that if you add in random noise (which 
 
 ## Question 4 (4 points)
 
-You are still the King/Queen of stats. You are a reviewer for a manuscript, where the study ran a $t$-test where each group had 25 participants and the reported effect size was .7. The paper claims that they achieved at least 80% power (using standard alpha = .05). You do not agree, so you decide to simulate power given their sample size and effect size.
+You are still the King/Queen of stats. You are a reviewer for a manuscript, where the study ran an independent-samples $t$-test (two-tailed) where each group had 25 participants and the reported effect size was .7. The authors claim that their *a priori* power analysis achieved at least 80% power (using standard alpha = .05). You do not agree, so you decide to simulate power given their sample size and effect size. You are essentially checking their work.
 
-To simulate power, you run large number of iterations where on each iteration you generate a new dataset (values for each group) and run the $t$-test. Then, you mark whether the test was significant or not (coded as 0 or 1). After doing this a large number of times, you can take the mean of that vector to figure out how many iterations were significant and how many were not, and that will converge on your statistical power.
+To simulate power, you run large number of iterations where on each iteration you generate a new dataset (values for each group) and run the independent-samples $t$-test (two-tailed). Then, you mark whether the test was significant or not (coded as 0 or 1). After doing this a large number of times, you can take the mean of that vector to figure out how many iterations were significant and how many were not, and that will converge on your statistical power.
 
 **HINTS:**
 
-- Effect size for $t$-tests is *Cohen's d*. This is the standardized mean difference. So if your first group has a mean of 0, your second group should have a mean that is equivalent to Cohen's d. 
+- Effect size for $t$-tests is *Cohen's d*. This is the standardized mean difference. So if your first group has a mean of 0, your second group should have a mean that is equivalent to Cohen's d when `sd = 1`
 - You're in for loop territory! Run 5000 iterations.
 - Print the simulated power
 - You can set the `var.equal=TRUE` parameter in the $t$-test function if when you actually simulate the data, you give them the same standard deviation (recommended)
